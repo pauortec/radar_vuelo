@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  urlBaseApi: 'https://api.adsb.lol/v2/point',
 };
 
 /*
