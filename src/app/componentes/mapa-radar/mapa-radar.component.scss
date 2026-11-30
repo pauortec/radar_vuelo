@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.mapa-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.grupo-avion {
+  cursor: pointer;
+}
+
+.pulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulso-radar 1.6s ease-out infinite;
+}
+
+@keyframes pulso-radar {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}

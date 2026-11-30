@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import {
   IonHeader,
@@ -20,6 +20,7 @@ import {
   IonSegmentButton,
 } from '@ionic/angular';
 
+import { MapaRadarComponent } from '../componentes/mapa-radar/mapa-radar.component';
 import { ZONAS } from '../datos/zonas';
 import type { Aeronave } from '../models/aeronave.model';
 import type { Zona } from '../models/zona.model';
@@ -50,13 +51,15 @@ import { grupoAltura } from '../utils/conversiones';
     IonRange,
     IonSegment,
     IonSegmentButton,
+    MapaRadarComponent,
   ],
 })
 export class RadarPage implements OnInit {
-  listaAeronaves: Aeronave[] = [];
-  cargando = true;
-  mensajeError: string | null = null;
+  listaAeronaves = signal<Aeronave[]>([]);
+  cargando = signal(true);
+  mensajeError = signal<string | null>(null);
   zonas = ZONAS;
+  seleccion = signal<Aeronave | null>(null);
 
   constructor(
     private vuelosService: VuelosService,
@@ -72,33 +75,39 @@ export class RadarPage implements OnInit {
   }
 
   cargarAeronaves(): void {
-    this.cargando = true;
-    this.mensajeError = null;
+    this.cargando.set(true);
+    this.mensajeError.set(null);
 
     const zona = this.filtros.zonaSeleccionada();
     const radio = this.filtros.radioKm();
 
     this.vuelosService.cargarAeronaves(zona, radio).subscribe({
       next: (aeronaves) => {
-        this.listaAeronaves = aeronaves;
-        this.cargando = false;
+        this.listaAeronaves.set(aeronaves);
+        this.cargando.set(false);
       },
       error: () => {
-        this.mensajeError =
-          'No se pudieron cargar los vuelos. Revisá tu conexión e intentá de nuevo.';
-        this.cargando = false;
+        this.mensajeError.set(
+          'No se pudieron cargar los vuelos. Revisá tu conexión e intentá de nuevo.'
+        );
+        this.cargando.set(false);
       },
     });
   }
 
   aeronavesFiltradas(): Aeronave[] {
     const alturaSeleccionada = this.filtros.filtroAltura();
+    const lista = this.listaAeronaves();
     if (alturaSeleccionada === 'todos') {
-      return this.listaAeronaves;
+      return lista;
     }
-    return this.listaAeronaves.filter(
+    return lista.filter(
       (aeronave) => grupoAltura(aeronave) === alturaSeleccionada
     );
+  }
+
+  seleccionarAeronave(aeronave: Aeronave): void {
+    this.seleccion.set(aeronave);
   }
 
   onCambioZona(zona: Zona): void {
