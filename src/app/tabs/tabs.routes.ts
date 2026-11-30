@@ -8,27 +8,27 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'radar',
+        loadComponent: () => import('../radar/radar.page').then((m) => m.RadarPage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'aerolineas',
+        loadComponent: () => import('../aerolineas/aerolineas.page').then((m) => m.AerolineasPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'estadisticas',
+        loadComponent: () => import('../estadisticas/estadisticas.page').then((m) => m.EstadisticasPage),
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/radar',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/radar',
     pathMatch: 'full',
   },
 ];
