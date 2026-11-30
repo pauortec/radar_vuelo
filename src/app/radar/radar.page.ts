@@ -6,6 +6,7 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
+  IonButtons,
   IonList,
   IonItem,
   IonLabel,
@@ -20,6 +21,7 @@ import {
   IonSegmentButton,
 } from '@ionic/angular';
 
+import { FichaAeronaveComponent } from '../componentes/ficha-aeronave/ficha-aeronave.component';
 import { MapaRadarComponent } from '../componentes/mapa-radar/mapa-radar.component';
 import { ZONAS } from '../datos/zonas';
 import type { Aeronave } from '../models/aeronave.model';
@@ -38,6 +40,7 @@ import { grupoAltura } from '../utils/conversiones';
     IonToolbar,
     IonTitle,
     IonContent,
+    IonButtons,
     CommonModule,
     IonList,
     IonItem,
@@ -52,6 +55,7 @@ import { grupoAltura } from '../utils/conversiones';
     IonSegment,
     IonSegmentButton,
     MapaRadarComponent,
+    FichaAeronaveComponent,
   ],
 })
 export class RadarPage implements OnInit {
@@ -96,12 +100,12 @@ export class RadarPage implements OnInit {
   }
 
   aeronavesFiltradas(): Aeronave[] {
+    const aeronaves = this.listaAeronaves();
     const alturaSeleccionada = this.filtros.filtroAltura();
-    const lista = this.listaAeronaves();
     if (alturaSeleccionada === 'todos') {
-      return lista;
+      return aeronaves;
     }
-    return lista.filter(
+    return aeronaves.filter(
       (aeronave) => grupoAltura(aeronave) === alturaSeleccionada
     );
   }

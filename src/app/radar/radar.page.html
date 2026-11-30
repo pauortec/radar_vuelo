@@ -1,6 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>Radar</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cargarAeronaves()">↻ Actualizar</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -104,6 +107,12 @@
       (aeronaveSeleccionada)="seleccionarAeronave($event)"
     ></app-mapa-radar>
 
+    <app-ficha-aeronave
+      *ngIf="seleccion()"
+      [aeronave]="seleccion()!"
+      (cerrar)="seleccion.set(null)"
+    ></app-ficha-aeronave>
+
     <!-- La API respondió bien pero no hay aviones con estos filtros. -->
     <p *ngIf="aeronavesFiltradas().length === 0">
       No hay aviones con estos filtros.
@@ -111,9 +120,13 @@
 
     <!-- *ngFor repite este ion-item una vez por cada avión de la lista. -->
     <ion-list *ngIf="aeronavesFiltradas().length > 0">
-      <ion-item *ngFor="let aeronave of aeronavesFiltradas()">
+      <ion-item
+        button
+        *ngFor="let aeronave of aeronavesFiltradas()"
+        (click)="seleccionarAeronave(aeronave)"
+      >
         <ion-label>{{ aeronave.flight }}</ion-label>
       </ion-item>
     </ion-list>
   </ng-container>
-</ion-content>  
+</ion-content>

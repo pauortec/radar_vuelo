@@ -1,0 +1,70 @@
+<ion-card>
+  <ion-card-header class="cabecera-ficha">
+    <div>
+      <ion-card-title>{{ aeronave.flight?.trim() || 'Sin indicativo' }}</ion-card-title>
+      <ion-card-subtitle>
+        {{ nombreAerolinea() ?? 'Vuelo privado' }} · {{ aeronave.t ?? 'Sin dato' }}
+      </ion-card-subtitle>
+    </div>
+
+    <ion-button fill="clear" aria-label="Cerrar ficha" (click)="onCerrar()">
+      <ion-icon slot="icon-only" name="close"></ion-icon>
+    </ion-button>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p class="frase-resumen">{{ fraseQuien() }} {{ fraseComo() }}</p>
+
+    <p *ngIf="esEmergenciaFn(aeronave)" class="alerta-emergencia">
+      ⚠ Transmite el código {{ aeronave.squawk }}: el piloto avisa de un problema.
+    </p>
+
+    <div class="grilla-datos">
+      <div class="dato-item">
+        <span class="etiqueta">Estado</span>
+        <span class="valor">{{ etiquetaEstado[estadoVerticalFn(aeronave)] }}</span>
+      </div>
+
+      <div class="dato-item">
+        <span class="etiqueta">Matrícula</span>
+        <span class="valor">{{ aeronave.r ?? 'Sin dato' }}</span>
+      </div>
+
+      <div class="dato-item">
+        <span class="etiqueta">Altura</span>
+        <span class="valor">
+          {{ estaEnTierraFn(aeronave) ? 'En tierra' : altitudMetrosFn(aeronave) + ' m' }}
+        </span>
+      </div>
+
+      <div class="dato-item">
+        <span class="etiqueta">Velocidad</span>
+        <span class="valor">{{ nudosAKmhFn(aeronave.gs ?? 0) }} km/h</span>
+      </div>
+
+      <div class="dato-item">
+        <span class="etiqueta">Rumbo</span>
+        <span class="valor">
+          {{ puntoCardinalCortoFn(aeronave.track ?? 0) }} ({{ aeronave.track ?? 0 }}°)
+        </span>
+      </div>
+
+      <div class="dato-item">
+        <span class="etiqueta">Sube/baja</span>
+        <span class="valor">{{ aeronave.baro_rate ?? 0 }} pies/min</span>
+      </div>
+
+      <div class="dato-item">
+        <span class="etiqueta">Distancia al centro</span>
+        <span class="valor">{{ distanciaKm() }} km</span>
+      </div>
+
+      <div class="dato-item">
+        <span class="etiqueta">Código transpondedor</span>
+        <span class="valor">{{ aeronave.squawk ?? 'Sin dato' }}</span>
+      </div>
+    </div>
+
+    <p class="posicion-pie">Posición: {{ aeronave.lat }}, {{ aeronave.lon }}</p>
+  </ion-card-content>
+</ion-card>
