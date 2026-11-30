@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Aerolíneas </ion-title>
+    <ion-title>Aerolíneas</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -11,5 +11,56 @@
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Aerolíneas page"></app-explore-container>
+  <app-franja-filtro></app-franja-filtro>
+
+  <!-- Estado 1: cargando -->
+  <ng-container *ngIf="cargando()">
+    <ion-item *ngFor="let item of [1, 2, 3, 4]">
+      <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+    </ion-item>
+  </ng-container>
+
+  <!-- Estado 2: error -->
+  <div *ngIf="mensajeError() && !cargando()">
+    <p>{{ mensajeError() }}</p>
+    <ion-button (click)="cargarAeronaves()">Reintentar</ion-button>
+  </div>
+
+  <!-- Estado 3: datos listos -->
+  <ng-container *ngIf="!cargando() && !mensajeError()">
+    <p *ngIf="gruposAerolineas().length === 0">
+      No hay aerolíneas con estos filtros.
+    </p>
+
+    <ion-accordion-group *ngIf="gruposAerolineas().length > 0">
+      <ion-accordion
+        *ngFor="let grupo of gruposAerolineas()"
+        [value]="grupo.codigo"
+      >
+        <ion-item slot="header">
+          <ion-chip>{{ grupo.codigo }}</ion-chip>
+          <ion-label>{{ grupo.nombre }}</ion-label>
+          <ion-badge slot="end">{{ grupo.aeronaves.length }} ✈</ion-badge>
+        </ion-item>
+
+        <div slot="content">
+          <ion-list>
+            <ion-item
+              button
+              *ngFor="let aeronave of grupo.aeronaves"
+              routerLink="/tabs/radar"
+            >
+              <ion-label>
+                {{ aeronave.flight?.trim() || 'Sin indicativo' }}
+                <p>
+                  {{ NOMBRE_TIPO[aeronave.t ?? ''] ?? aeronave.t ?? 'Desconocido' }} ·
+                  {{ estaEnTierra(aeronave) ? 'En tierra' : altitudMetros(aeronave) + ' m' }}
+                </p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </ng-container>
 </ion-content>
