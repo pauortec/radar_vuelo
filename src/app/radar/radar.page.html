@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Radar </ion-title>
+    <ion-title>Radar</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -11,5 +11,29 @@
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Radar page"></app-explore-container>
+  <!-- Estado 1: cargando. Barras grises animadas mientras llega la respuesta. -->
+  <ng-container *ngIf="cargando">
+    <ion-item *ngFor="let item of [1, 2, 3, 4]">
+      <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+    </ion-item>
+  </ng-container>
+
+  <!-- Estado 2: error. Solo se muestra si falló Y ya terminó de cargar. -->
+  <div *ngIf="mensajeError && !cargando">
+    <p>{{ mensajeError }}</p>
+    <ion-button (click)="cargarAeronaves()">Reintentar</ion-button>
+  </div>
+
+  <!-- Estado 3: datos listos, sin error. -->
+  <ng-container *ngIf="!cargando && !mensajeError">
+    <!-- La API respondió bien pero no hay aviones con estos filtros. -->
+    <p *ngIf="listaAeronaves.length === 0">No hay aviones con estos filtros.</p>
+
+    <!-- *ngFor repite este ion-item una vez por cada avión de la lista. -->
+    <ion-list *ngIf="listaAeronaves.length > 0">
+      <ion-item *ngFor="let aeronave of listaAeronaves">
+        <ion-label>{{ aeronave.flight }}</ion-label>
+      </ion-item>
+    </ion-list>
+  </ng-container>
 </ion-content>
