@@ -11,6 +11,76 @@
     </ion-toolbar>
   </ion-header>
 
+  <ion-accordion-group>
+    <ion-accordion value="filtros">
+      <ion-item slot="header">
+        <ion-label>Filtros</ion-label>
+      </ion-item>
+
+      <div slot="content" class="ion-padding">
+        <div>
+          <ion-select
+            label="Zona"
+            label-placement="stacked"
+            [value]="filtros.zonaSeleccionada()"
+            (ionChange)="onCambioZona($event.detail.value)"
+          >
+            <ion-select-option *ngFor="let zona of zonas" [value]="zona">
+              {{ zona.nombre }}
+            </ion-select-option>
+          </ion-select>
+          <p>La ciudad desde donde se mira el cielo. Es el centro del mapa.</p>
+        </div>
+
+        <div>
+          <ion-label>Radio: {{ filtros.radioKm() }} km</ion-label>
+          <ion-range
+            min="100"
+            max="460"
+            step="20"
+            [value]="filtros.radioKm()"
+            (ionChange)="onCambioRadio($event.detail.value)"
+          ></ion-range>
+          <p>Qué tan lejos del centro se buscan aviones. Más radio = más aviones, pero más datos.</p>
+        </div>
+
+        <div>
+          <ion-label>Altura</ion-label>
+          <ion-segment
+            [value]="filtros.filtroAltura()"
+            (ionChange)="onCambioAltura($event.detail.value)"
+          >
+            <ion-segment-button value="todos">
+              <ion-label>Todos</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="altos">
+              <ion-label>Altos</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="medios">
+              <ion-label>Medios</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="bajos">
+              <ion-label>Bajos</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+
+          <p *ngIf="filtros.filtroAltura() === 'todos'">
+            Sin filtrar: se ven todos los aviones.
+          </p>
+          <p *ngIf="filtros.filtroAltura() === 'altos'">
+            Más de 9.000 m. Son aviones de viajes largos, en pleno vuelo.
+          </p>
+          <p *ngIf="filtros.filtroAltura() === 'medios'">
+            Entre 3.000 y 9.000 m. Aviones que están subiendo o bajando.
+          </p>
+          <p *ngIf="filtros.filtroAltura() === 'bajos'">
+            Menos de 3.000 m. Aviones despegando, aterrizando o en tierra.
+          </p>
+        </div>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+
   <!-- Estado 1: cargando. Barras grises animadas mientras llega la respuesta. -->
   <ng-container *ngIf="cargando">
     <ion-item *ngFor="let item of [1, 2, 3, 4]">
@@ -26,12 +96,12 @@
 
   <!-- Estado 3: datos listos, sin error. -->
   <ng-container *ngIf="!cargando && !mensajeError">
-    <!-- La API respondió bien pero no hay aviones con estos filtros. -->
-    <p *ngIf="listaAeronaves.length === 0">No hay aviones con estos filtros.</p>
+    <p *ngIf="aeronavesFiltradas().length === 0">
+      No hay aviones con estos filtros.
+    </p>
 
-    <!-- *ngFor repite este ion-item una vez por cada avión de la lista. -->
-    <ion-list *ngIf="listaAeronaves.length > 0">
-      <ion-item *ngFor="let aeronave of listaAeronaves">
+    <ion-list *ngIf="aeronavesFiltradas().length > 0">
+      <ion-item *ngFor="let aeronave of aeronavesFiltradas()">
         <ion-label>{{ aeronave.flight }}</ion-label>
       </ion-item>
     </ion-list>

@@ -11,11 +11,22 @@ import {
   IonLabel,
   IonSkeletonText,
   IonButton,
+  IonAccordionGroup,
+  IonAccordion,
+  IonSelect,
+  IonSelectOption,
+  IonRange,
+  IonSegment,
+  IonSegmentButton,
 } from '@ionic/angular';
 
+import { ZONAS } from '../datos/zonas';
 import type { Aeronave } from '../models/aeronave.model';
+import type { Zona } from '../models/zona.model';
 import { FiltrosService } from '../services/filtros.service';
+import type { FiltroAltura } from '../services/filtros.service';
 import { VuelosService } from '../services/vuelos.service';
+import { grupoAltura } from '../utils/conversiones';
 
 @Component({
   selector: 'app-radar',
@@ -32,44 +43,41 @@ import { VuelosService } from '../services/vuelos.service';
     IonLabel,
     IonSkeletonText,
     IonButton,
+    IonAccordionGroup,
+    IonAccordion,
+    IonSelect,
+    IonSelectOption,
+    IonRange,
+    IonSegment,
+    IonSegmentButton,
   ],
 })
 export class RadarPage implements OnInit {
-  // Arranca vacía: todavía no pedimos nada a la API.
   listaAeronaves: Aeronave[] = [];
-  // Arranca en true porque apenas se crea la pantalla, ya se está cargando.
   cargando = true;
-  // null significa "no hay error". Si falla el pedido, acá va el texto a mostrar.
   mensajeError: string | null = null;
+  zonas = ZONAS;
 
-  // Angular crea una sola instancia de cada servicio y nos la "presta" acá.
   constructor(
     private vuelosService: VuelosService,
-    private filtros: FiltrosService
+    public filtros: FiltrosService
   ) {}
 
-  // Se ejecuta UNA sola vez, cuando la pantalla se crea por primera vez.
   ngOnInit(): void {
     this.cargarAeronaves();
   }
 
-  // Se ejecuta cada vez que volvemos a esta pestaña (gancho propio de Ionic).
-  // Así, si cambiaste la zona o el radio en otro momento, al volver se actualiza.
   ionViewWillEnter(): void {
     this.cargarAeronaves();
   }
 
   cargarAeronaves(): void {
-    // Reiniciamos el estado antes de cada pedido nuevo (por si es un reintento).
     this.cargando = true;
     this.mensajeError = null;
 
-    // Los signals de FiltrosService se leen llamándolos como si fueran funciones.
     const zona = this.filtros.zonaSeleccionada();
     const radio = this.filtros.radioKm();
 
-    // subscribe() es como decir "avisame cuando tengas la respuesta".
-    // next: llegaron los datos bien. error: algo falló (sin internet, etc).
     this.vuelosService.cargarAeronaves(zona, radio).subscribe({
       next: (aeronaves) => {
         this.listaAeronaves = aeronaves;
@@ -81,5 +89,38 @@ export class RadarPage implements OnInit {
         this.cargando = false;
       },
     });
+  }
+
+  aeronavesFiltradas(): Aeronave[] {
+    const alturaSeleccionada = this.filtros.filtroAltura();
+    if (alturaSeleccionada === 'todos') {
+      return this.listaAeronaves;
+    }
+    return this.listaAeronaves.filter(
+      (aeronave) => grupoAltura(aeronave) === alturaSeleccionada
+    );
+  }
+
+  onCambioZona(zona: Zona): void {
+    this.filtros.cambiarZona(zona);
+    this.cargarAeronaves();
+  }
+
+  onCambioRadio(km: number | { lower: number; upper: number }): void {
+    if (typeof km === 'number') {
+      this.filtros.cambiarRadioKm(km);
+      this.cargarAeronaves();
+    }
+  }
+
+  onCambioAltura(valor: string | number | undefined): void {
+    if (
+      valor === 'todos' ||
+      valor === 'altos' ||
+      valor === 'medios' ||
+      valor === 'bajos'
+    ) {
+      this.filtros.cambiarFiltroAltura(valor as FiltroAltura);
+    }
   }
 }
