@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Estadísticas </ion-title>
+    <ion-title>Estadísticas</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -11,5 +11,171 @@
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Estadísticas page"></app-explore-container>
+  <app-franja-filtro></app-franja-filtro>
+
+  <!-- Estado 1: cargando -->
+  <ng-container *ngIf="cargando()">
+    <ion-item *ngFor="let item of [1, 2, 3, 4]">
+      <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+    </ion-item>
+  </ng-container>
+
+  <!-- Estado 2: error -->
+  <div *ngIf="mensajeError() && !cargando()">
+    <p>{{ mensajeError() }}</p>
+    <ion-button (click)="cargarAeronaves()">Reintentar</ion-button>
+  </div>
+
+  <!-- Estado 3: datos listos -->
+  <ng-container *ngIf="!cargando() && !mensajeError()">
+    <p *ngIf="listaAeronaves().length === 0">
+      No hay aviones con estos filtros.
+    </p>
+
+    <ng-container *ngIf="listaAeronaves().length > 0">
+      <!-- a) Tres tarjetas de números grandes -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{ listaAeronaves().length }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Aviones en el aire ahora</strong>
+          <p>
+            Cantidad de aviones dentro del radio elegido. Incluye los que están en tierra dentro de la zona.
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{ alturaPromedio() }} m</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Altura promedio</strong>
+          <p>
+            Qué tan alto vuela en promedio cada avión. Si el número es grande, predominan los aviones de viajes largos. No cuenta los que están en tierra.
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{ velocidadMaxima() }} km/h</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Velocidad máxima</strong>
+          <p>La velocidad del avión más rápido de la zona en este momento.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- b) Tarjeta ¿Suben o bajan? -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>¿Suben o bajan?</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>
+            Muestra qué está haciendo cada avión con su altura. Muchos "bajando" indican que hay un aeropuerto cerca recibiendo aviones.
+          </p>
+
+          <div>
+            <strong>▲ Subiendo</strong>
+            <span>{{ conteoEstados().sube }}</span>
+            <p>Acaban de despegar o ganan altura</p>
+          </div>
+
+          <div>
+            <strong>▼ Bajando</strong>
+            <span>{{ conteoEstados().baja }}</span>
+            <p>Se preparan para aterrizar</p>
+          </div>
+
+          <div>
+            <strong>● Vuela parejo</strong>
+            <span>{{ conteoEstados().nivelado }}</span>
+            <p>Mantienen su altura</p>
+          </div>
+
+          <div>
+            <strong>En tierra</strong>
+            <span>{{ conteoEstados().tierra }}</span>
+            <p>Parados o rodando en el aeropuerto</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- c) Tarjeta ¿A qué altura vuelan? -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>¿A qué altura vuelan?</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Reparte los aviones en tres grupos según su altura.</p>
+
+          <div>
+            <div>
+              <strong>Altos</strong>
+              <span>
+                {{ conteoAlturas().altos }} ({{ porcentaje(conteoAlturas().altos) }}%)
+              </span>
+            </div>
+            <ion-progress-bar
+              [value]="porcentaje(conteoAlturas().altos) / 100"
+            ></ion-progress-bar>
+            <p>Más de 9.000 m · viajes largos</p>
+          </div>
+
+          <div>
+            <div>
+              <strong>Medios</strong>
+              <span>
+                {{ conteoAlturas().medios }} ({{ porcentaje(conteoAlturas().medios) }}%)
+              </span>
+            </div>
+            <ion-progress-bar
+              [value]="porcentaje(conteoAlturas().medios) / 100"
+            ></ion-progress-bar>
+            <p>Entre 3.000 y 9.000 m · subiendo o bajando</p>
+          </div>
+
+          <div>
+            <div>
+              <strong>Bajos</strong>
+              <span>
+                {{ conteoAlturas().bajos }} ({{ porcentaje(conteoAlturas().bajos) }}%)
+              </span>
+            </div>
+            <ion-progress-bar
+              [value]="porcentaje(conteoAlturas().bajos) / 100"
+            ></ion-progress-bar>
+            <p>Menos de 3.000 m · despegue, aterrizaje o tierra</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- d) Tarjeta Modelos de avión más vistos -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Modelos de avión más vistos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>
+            Qué modelos se repiten más. El porcentaje indica cuántos de cada 100 aviones son de ese modelo.
+          </p>
+
+          <div *ngFor="let modelo of topModelos()">
+            <div>
+              <strong>{{ modelo.codigo }} · {{ modelo.nombre }}</strong>
+              <span>
+                {{ modelo.cantidad }} ({{ porcentaje(modelo.cantidad) }}%)
+              </span>
+            </div>
+            <ion-progress-bar
+              [value]="porcentaje(modelo.cantidad) / 100"
+            ></ion-progress-bar>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
 </ion-content>
