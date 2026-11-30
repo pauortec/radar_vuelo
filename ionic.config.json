@@ -1,0 +1,7 @@
+{
+  "name": "radar_vuelos",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
