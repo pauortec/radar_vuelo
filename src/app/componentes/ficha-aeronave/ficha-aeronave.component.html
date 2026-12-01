@@ -1,15 +1,19 @@
-<ion-card>
-  <ion-card-header class="cabecera-ficha">
-    <div>
-      <ion-card-title>{{ aeronave.flight?.trim() || 'Sin indicativo' }}</ion-card-title>
-      <ion-card-subtitle>
-        {{ nombreAerolinea() ?? 'Vuelo privado' }} · {{ aeronave.t ?? 'Sin dato' }}
-      </ion-card-subtitle>
-    </div>
+<ion-card class="tarjeta-ficha">
+  <ion-button
+    class="boton-cerrar"
+    color="danger"
+    fill="clear"
+    aria-label="Cerrar ficha"
+    (click)="onCerrar()"
+  >
+    <ion-icon slot="icon-only" name="close"></ion-icon>
+  </ion-button>
 
-    <ion-button fill="clear" aria-label="Cerrar ficha" (click)="onCerrar()">
-      <ion-icon slot="icon-only" name="close"></ion-icon>
-    </ion-button>
+  <ion-card-header>
+    <ion-card-title>{{ aeronave.flight?.trim() || 'Sin indicativo' }}</ion-card-title>
+    <ion-card-subtitle>
+      {{ nombreAerolinea() ?? 'Vuelo privado' }} · {{ aeronave.t ?? 'Sin dato' }}
+    </ion-card-subtitle>
   </ion-card-header>
 
   <ion-card-content>

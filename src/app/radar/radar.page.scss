@@ -1,0 +1,116 @@
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 6px 2px 12px;
+  font-size: 0.75rem;
+  opacity: 0.85;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.punto {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
+.punto-sube {
+  background-color: #4cd6a0;
+}
+
+.punto-baja {
+  background-color: #ffc857;
+}
+
+.punto-nivelado {
+  background-color: #4da3ff;
+}
+
+.punto-tierra {
+  background-color: #8fa0c4;
+}
+
+.punto-emergencia {
+  background-color: #ff6b6b;
+}
+
+ion-content {
+  --padding-start: 14px;
+  --padding-end: 14px;
+
+  ion-accordion-group,
+  ion-accordion {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(128, 128, 128, 0.24);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  ion-accordion ion-item[slot="header"] {
+    --background: rgba(255, 255, 255, 0.04);
+    --min-height: 48px;
+    border: none;
+    border-radius: 0;
+    margin-bottom: 0;
+    font-weight: 600;
+  }
+
+  [slot="content"] {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 12px 14px 14px;
+  }
+
+  ion-select {
+    background: rgba(128, 128, 128, 0.12);
+    border: 1px solid rgba(128, 128, 128, 0.24);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 6px;
+    --highlight-height: 0;
+  }
+
+  ion-range {
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+
+  ion-segment {
+    background: rgba(128, 128, 128, 0.12);
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 12px;
+    padding: 3px;
+    margin-top: 6px;
+  }
+
+  ion-segment-button {
+    --border-radius: 9px;
+    --indicator-color: transparent;
+    min-height: 34px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  ion-list {
+    background: transparent;
+    padding: 0;
+  }
+
+  ion-list > ion-item {
+    --background: transparent;
+    --inner-padding-end: 8px;
+    --min-height: 58px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+}

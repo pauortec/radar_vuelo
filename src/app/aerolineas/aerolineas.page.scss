@@ -1,0 +1,29 @@
+ion-content {
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+
+ion-accordion {
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 14px;
+  margin: 0 0 8px;
+  overflow: hidden;
+  max-width: 100%;
+
+  ion-item[slot="header"] {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --inner-padding-end: 4px;
+  }
+}
+
+ion-chip {
+  font-weight: 700;
+  margin-inline-end: 8px;
+}
+
+ion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

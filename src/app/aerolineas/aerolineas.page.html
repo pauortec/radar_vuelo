@@ -40,7 +40,9 @@
         <ion-item slot="header">
           <ion-chip>{{ grupo.codigo }}</ion-chip>
           <ion-label>{{ grupo.nombre }}</ion-label>
-          <ion-badge slot="end">{{ grupo.aeronaves.length }} ✈</ion-badge>
+          <ion-badge slot="end">
+            {{ grupo.aeronaves.length }} <ion-icon name="airplane"></ion-icon>
+          </ion-badge>
         </ion-item>
 
         <div slot="content">

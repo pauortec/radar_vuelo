@@ -10,6 +10,7 @@ import {
   IonChip,
   IonContent,
   IonHeader,
+  IonIcon,
   IonItem,
   IonLabel,
   IonList,
@@ -52,6 +53,7 @@ export interface GrupoAerolinea {
     IonBadge,
     IonChip,
     FranjaFiltroComponent,
+    IonIcon,
   ],
 })
 export class AerolineasPage implements OnInit {

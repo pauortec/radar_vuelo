@@ -1,0 +1,140 @@
+ion-content {
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+
+ion-card {
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 16px;
+  margin: 0 0 12px;
+  box-shadow: none;
+
+  ion-card-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+  }
+}
+
+.estado-vacio {
+  text-align: center;
+  opacity: 0.8;
+}
+
+.kpi-card {
+  margin-bottom: 10px;
+}
+
+.kpi-numero {
+  font-size: 1.65rem !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  color: var(--ion-color-primary) !important;
+  opacity: 1 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-titulo {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.kpi-ayuda {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+
+.descripcion-tarjeta {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  opacity: 0.75;
+  line-height: 1.45;
+}
+
+.fila-estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.18);
+
+  &:first-of-type {
+    border-top: none;
+    padding-top: 2px;
+  }
+
+  &:last-child {
+    padding-bottom: 2px;
+  }
+}
+
+.texto-estado {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 0.74rem;
+    opacity: 0.72;
+    line-height: 1.35;
+  }
+}
+
+.numero-grande {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ion-color-primary);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bloque-barra {
+  padding: 10px 0 2px;
+
+  strong {
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+}
+
+.cabecera-barra {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.metrica-barra {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.ayuda-barra {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+ion-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  margin-top: 6px;
+}

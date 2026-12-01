@@ -20,11 +20,14 @@
         <ion-label>Filtros</ion-label>
       </ion-item>
 
-      <div slot="content" class="ion-padding">
+      <div slot="content">
         <div>
           <ion-select
             label="Zona"
             label-placement="stacked"
+            interface="popover"
+            cancelText="Cancelar"
+            okText="Aceptar"
             [value]="filtros.zonaSeleccionada()"
             (ionChange)="onCambioZona($event.detail.value)"
           >
@@ -107,6 +110,14 @@
       (aeronaveSeleccionada)="seleccionarAeronave($event)"
     ></app-mapa-radar>
 
+    <div class="leyenda">
+      <span><i class="punto punto-sube"></i>Subiendo</span>
+      <span><i class="punto punto-baja"></i>Bajando</span>
+      <span><i class="punto punto-nivelado"></i>Vuela parejo</span>
+      <span><i class="punto punto-tierra"></i>En tierra</span>
+      <span><i class="punto punto-emergencia"></i>Emergencia</span>
+    </div>
+
     <app-ficha-aeronave
       *ngIf="seleccion()"
       [aeronave]="seleccion()!"
@@ -125,7 +136,13 @@
         *ngFor="let aeronave of aeronavesFiltradas()"
         (click)="seleccionarAeronave(aeronave)"
       >
-        <ion-label>{{ aeronave.flight }}</ion-label>
+        <ion-label>
+          <strong>{{ aeronave.flight?.trim() || 'Sin indicativo' }}</strong>
+          <p *ngIf="aeronave.t || aeronave.r">
+            {{ aeronave.t || 'Sin modelo' }}
+            <span *ngIf="aeronave.r"> · {{ aeronave.r }}</span>
+          </p>
+        </ion-label>
       </ion-item>
     </ion-list>
   </ng-container>
