@@ -24,6 +24,7 @@ Desde el inicio le pedí a la IA que actuara como tutor: que no escribiera códi
 | 8 | "Redactá el contenido completo del `README.md` a partir de la información real del proyecto (versiones, estructura, componentes)" | Redactó el contenido completo del `README.md`, a partir de la información real del proyecto (versiones, estructura de carpetas, componentes usados). |
 | 9 | "En la pestaña Aerolíneas el marco de una tarjeta no entra completo en la pantalla, ¿cómo corrijo el margen/ancho en el estilo?" | Me indicó en qué regla del archivo `.scss` estaba el ancho/margen mal calculado y cómo ajustarlo; yo escribí la corrección en el código. |
 | 10 | "Quiero cambiar la foto y el nombre que figura de la app en Android, ¿dónde se configura eso?" | Me indicó en qué archivos cambiar el nombre (`strings.xml`, `capacitor.config.ts`) y cómo generar el ícono nuevo con `@capacitor/assets` a partir de mi imagen. |
+| 11 | "¿Cómo publico el `app-debug.apk` en una Release de GitHub para que el profesor lo descargue sin compilar?" | Me guió paso a paso dentro de la interfaz de GitHub (crear el tag, título, adjuntar el archivo y publicar); yo hice la publicación de la Release desde mi cuenta. |
 
 ## Contenido generado por la IA y usado directamente
 
@@ -50,3 +51,4 @@ Desde el inicio le pedí a la IA que actuara como tutor: que no escribiera códi
 - Elegí el ícono, el nombre de la app y las imágenes de splash screen.
 - Configuré la plataforma Android y generé el APK siguiendo la guía paso a paso.
 - Hice todos los commits del repositorio y el push al repositorio remoto.
+- Publiqué la Release `v1.0.0` en GitHub con el `app-debug.apk`, desde mi propia cuenta.
