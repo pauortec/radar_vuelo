@@ -128,6 +128,8 @@ El APK de depuración se genera en:
 android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
+También está disponible para descargar directamente, sin necesidad de compilar, en la sección de [Releases del repositorio](https://github.com/pauortec/radar_vuelo/releases/tag/v1.0.0).
+
 ## Estructura principal del proyecto
 
 ```
